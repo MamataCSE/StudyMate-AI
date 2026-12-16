@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>StudyMate AI — Learn smarter</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div id="authScreen" class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand-mark">✦</div><p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p>
+    <h1>StudyMate <span>AI</span></h1><p class="muted">Learn clearly. Practice confidently. Grow every day.</p>
+    <div class="tabs"><button class="tab active" data-auth="login">Log in</button><button class="tab" data-auth="register">Create account</button></div>
+    <form id="authForm">
+      <div id="nameField" class="field hidden"><label>Your name</label><input id="name" minlength="2" placeholder="Enter your name"></div>
+      <div class="field"><label>Email</label><input id="email" type="email" required placeholder="you@example.com"></div>
+      <div class="field"><label>Password</label><input id="password" type="password" minlength="8" required placeholder="At least 8 characters"></div>
+      <button class="primary full" id="authSubmit">Log in</button>
+    </form><p id="authError" class="error"></p>
+    <p class="tiny muted">Your learning data is stored in this local project database.</p>
+  </div>
+</div>
+
+<div id="appShell" class="shell hidden">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark small">✦</span><div><b>StudyMate <i>AI</i></b><small>LEARNING COMPANION</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav active" data-page="overview">▦ <span>Overview</span></button>
+    <button class="nav" data-page="tutor">✧ <span>AI Study Tutor</span></button>
+    <button class="nav" data-page="library">▤ <span>PDF Library</span></button>
+    <button class="nav" data-page="notes">☷ <span>Smart Notes</span></button>
+    <button class="nav" data-page="quiz">◈ <span>Practice Quiz</span></button>
+    <button class="nav" data-page="planner">▣ <span>Study Planner</span></button>
+    <button class="nav" data-page="coding">⌘ <span>Coding Mentor</span></button>
+    <button class="nav" data-page="progress">↗ <span>My Progress</span></button>
+    <div class="sidebar-bottom"><div class="user-chip"><div class="avatar" id="avatar">S</div><div><b id="sideName">Student</b><small>STUDENT ACCOUNT</small></div></div><button id="logout" class="logout">↪ Log out</button></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">STUDYMATE WORKSPACE</span><h2 id="pageTitle">Overview</h2></div><div class="top-right"><span class="status-dot"></span><span class="muted small-text">Your study space</span><button class="avatar" id="profileAvatar">S</button></div></header>
+    <div id="toast" class="toast"></div>
+
+    <section id="page-overview" class="page">
+      <div class="hero"><div><p class="eyebrow light">A BETTER WAY TO LEARN</p><h1 id="welcome">Welcome back!</h1><p>Turn questions into understanding, one step at a time.</p><button class="light-btn" data-go="tutor">Ask your AI tutor <b>→</b></button></div><div class="hero-orb">✦</div></div>
+      <div class="section-head"><div><h3>Your learning workspace</h3><p class="muted">Pick up where you left off.</p></div></div>
+      <div class="feature-grid">
+        <button class="feature-card violet" data-go="tutor"><span class="feature-icon">✧</span><b>AI Study Tutor</b><small>Understand any topic with guided explanations.</small><em>Start learning →</em></button>
+        <button class="feature-card blue" data-go="library"><span class="feature-icon">▤</span><b>PDF Library</b><small>Upload your notes and study from your material.</small><em>Open library →</em></button>
+        <button class="feature-card amber" data-go="quiz"><span class="feature-icon">◈</span><b>Practice Quiz</b><small>Check what you know with quick quizzes.</small><em>Practice now →</em></button>
+        <button class="feature-card green" data-go="planner"><span class="feature-icon">▣</span><b>Study Planner</b><small>Organize your next study sessions.</small><em>Plan your day →</em></button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><small>PLANNER TASKS</small><strong id="statTasks">0</strong><span>Tasks completed</span></div>
+        <div class="stat-card"><small>MY DOCUMENTS</small><strong id="statDocs">0</strong><span>PDFs in your library</span></div>
+        <div class="stat-card"><small>QUIZZES TAKEN</small><strong id="statQuizzes">0</strong><span>Practice sessions</span></div>
+        <div class="stat-card"><small>QUIZ AVERAGE</small><strong id="statAverage">0%</strong><span>Across saved quizzes</span></div>
+      </div>
+    </section>
+
+    <section id="page-tutor" class="page hidden">
+      <div class="page-intro"><div><h3>AI Study Tutor</h3><p>Ask a question and learn it in clear, manageable steps.</p></div><select id="chatMode"><option value="tutor">Explain a topic</option><option value="coding">Coding help</option></select></div>
+      <div class="chat-layout"><div class="chat-panel"><div id="chatMessages" class="chat-messages"><div class="message assistant"><b>StudyMate AI</b><p>Hi! What are you studying today? Ask me to explain a concept, give an example, or help you revise.</p></div></div><form id="chatForm" class="chat-compose"><textarea id="chatInput" rows="2" placeholder="Ask your study question..." required></textarea><button class="primary" id="sendChat">Send ↑</button></form><div class="compose-note">AI can make mistakes. Verify important academic information.</div></div><aside class="side-tip"><b>Try asking</b><button class="prompt" data-prompt="Explain deadlock in operating systems with a simple example.">Explain deadlock simply</button><button class="prompt" data-prompt="What is the difference between a Python list and tuple?">Compare list and tuple</button><button class="prompt" data-prompt="Teach me SQL joins with examples.">Teach me SQL joins</button></aside></div>
+    </section>
+
+    <section id="page-library" class="page hidden">
+      <div class="page-intro"><div><h3>Your PDF Library</h3><p>Upload text-based PDF notes and ask questions about them.</p></div></div>
+      <div class="upload-box"><div class="upload-symbol">⇧</div><h4>Bring your study material</h4><p class="muted">PDF only · Up to 8 MB · Text-based PDFs</p><input id="pdfFile" type="file" accept="application/pdf,.pdf" hidden><button class="primary" id="choosePdf">Choose PDF</button><p id="uploadStatus" class="muted small-text"></p></div>
+      <div class="section-head"><h3>Saved documents</h3></div><div id="documentsList" class="document-list empty-state">Your library is empty. Upload a PDF to get started.</div>
+    </section>
+
+    <section id="page-notes" class="page hidden">
+      <div class="page-intro"><div><h3>Smart Notes</h3><p>Create revision notes from a topic or an uploaded PDF.</p></div></div>
+      <div class="tool-card"><label>What should the notes cover?</label><textarea id="notesPrompt" rows="3" placeholder="Example: Create revision notes on process scheduling in operating systems."></textarea><label class="spaced">Use a PDF (optional)</label><select id="notesDocument"><option value="">No document — use my topic</option></select><button id="makeNotes" class="primary">Generate notes ✦</button></div>
+      <article id="notesOutput" class="output-card hidden"></article>
+    </section>
+
+    <section id="page-quiz" class="page hidden">
+      <div class="page-intro"><div><h3>Practice Quiz</h3><p>Check your understanding with a quick topic-based practice set.</p></div></div>
+      <div class="tool-card"><label>Quiz topic</label><input id="quizTopic" placeholder="e.g. Database normalization"><button id="startQuiz" class="primary spaced">Create 5-question demo quiz</button><p class="muted small-text">The included quiz bank is a starter set. AI-generated quizzes can be added when a provider is configured.</p></div>
+      <div id="quizArea" class="quiz-area hidden"></div>
+    </section>
+
+    <section id="page-planner" class="page hidden">
+      <div class="page-intro"><div><h3>Study Planner</h3><p>Keep your study tasks clear and manageable.</p></div></div>
+      <form id="taskForm" class="task-form"><input id="taskTitle" required placeholder="What do you want to study?"><input id="taskSubject" placeholder="Subject"><input id="taskDate" type="date"><button class="primary">Add task +</button></form>
+      <div id="tasksList" class="task-list empty-state">No tasks yet. Add your first study task.</div>
+    </section>
+
+    <section id="page-coding" class="page hidden">
+      <div class="page-intro"><div><h3>Coding Mentor</h3><p>Describe a coding problem, paste a short snippet, or ask about a concept.</p></div></div>
+      <div class="tool-card"><label>Programming language</label><select id="codingLanguage"><option>Python</option><option>C</option><option>C++</option><option>Java</option><option>JavaScript</option><option>SQL</option></select><label class="spaced">Your question or code</label><textarea id="codingPrompt" rows="7" placeholder="Explain recursion with a simple Python example..."></textarea><button id="askCoding" class="primary spaced">Ask coding mentor</button></div><article id="codingOutput" class="output-card hidden"></article>
+    </section>
+
+    <section id="page-progress" class="page hidden">
+      <div class="page-intro"><div><h3>My Progress</h3><p>A simple overview of your learning activity.</p></div><button class="secondary" id="refreshProgress">Refresh</button></div>
+      <div class="stats-grid"><div class="stat-card"><small>TASKS COMPLETED</small><strong id="pTasks">0</strong></div><div class="stat-card"><small>DOCUMENTS</small><strong id="pDocs">0</strong></div><div class="stat-card"><small>QUIZZES</small><strong id="pQuizzes">0</strong></div><div class="stat-card"><small>QUIZ AVERAGE</small><strong id="pAverage">0%</strong></div></div>
+      <div class="tool-card"><h3>Recent activity</h3><div id="activityList" class="activity-list">No activity yet.</div></div>
+    </section>
+    <footer>StudyMate AI · Built to support learning, not replace teachers or textbooks.</footer>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body></html>
